@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home Inventory Upload</title>
+<style>
+body{font-family:Arial;text-align:center;margin-top:80px}
+button{padding:12px 25px;font-size:16px}
+</style>
+</head>
+
+<body>
+
+<h2>Upload Photos for Your Home Inventory Report</h2>
+
+<form id="uploadForm">
+<input type="text" name="name" placeholder="Your Name" required><br><br>
+<input type="email" name="email" placeholder="Your Email" required><br><br>
+<input type="file" name="photo" accept="image/*" required><br><br>
+
+<button type="submit">Upload Photo</button>
+</form>
+
+<script>
+
+const webhook="https://hook.us2.make.com/v5uqgaa47pxhck1561mxdu9wnpp985o3";
+
+document.getElementById("uploadForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const formData=new FormData(this);
+
+await fetch(webhook,{
+method:"POST",
+body:formData
+});
+
+alert("Upload received. Your report will be generated.");
+
+});
+
+</script>
+
+</body>
+</html>
